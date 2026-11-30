@@ -34,4 +34,10 @@ tx fee is trivial, and exit fast.
 - v2 (tight sleeve A only, TP +20% / SL -7%): -0.016 SOL, 51 coins, win 33%.
 - v3 (looser entries): -0.150 SOL, 114 coins, win rate 26% — worse.
 - v4 (v2 filters, TP +25%): -0.018 SOL, 51 coins, win rate 33% — submitted.
-  Stress test (10 rebuilt copies) run separately; see NOTES.md.
+- v5 (v4 + one confirming add-on tranche at +10%): identical to v4
+  (-0.018032712, same fills) — the add never fired; reverted to v4.
+- Stress (10 rebuilt copies of the dev window, v4): -0.15, -0.05, +0.06,
+  -0.03, -0.03, -0.05, -0.13, -0.06, -0.11, -0.14 SOL — median ~-0.055,
+  9/10 copies lost money. The dev score is better than most copies: expect
+  the final window to land slightly negative; this is the strongest checked
+  version found in the slice.
